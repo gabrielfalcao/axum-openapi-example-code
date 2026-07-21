@@ -11,7 +11,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 #[derive(Parser)]
 #[command(version, about, long_about = "axum restful api")]
 pub struct Cli {
-    #[arg(default_value = "0.0.0.0")]
+    #[arg(default_value = "127.0.0.1")]
     host: Ipv4Addr,
 
     #[arg(short, long, default_value = "3333")]
