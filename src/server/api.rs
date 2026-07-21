@@ -12,30 +12,18 @@ use utoipa_axum::routes;
 use utoipa_swagger_ui::SwaggerUi;
 
 pub const CERTIFICATE_TAG: &str = "certificate";
+pub const SECRET_TAG: &str = "secret";
 pub const HEALTH_TAG: &str = "health";
 
 #[derive(OpenApi)]
 #[openapi(
         nest(
+            (path = "/api/v1/secret", api = super::secret::SecretApi),
             (path = "/api/v1/certificate", api = super::certificate::CertificateApi),
             (path = "/api/health", api = super::health::HealthApi)
         ),
     )]
 pub struct ApiDoc;
-
-// pub fn make_routes() -> (
-//     Vec<(String, utoipa::openapi::RefOr<Schema>)>,
-//     Paths,
-//     MethodRouter<_>,
-// )
-// {
-//     let mut routes = routes!(health);
-//     routes.extend(routes!(
-//         super::inner::secret_handlers::get_secret,
-//         super::inner::secret_handlers::post_secret
-//     ));
-//     routes
-// }
 
 pub async fn server(bind_addr: SocketAddrV4) -> Result<(), Error>
 {
@@ -43,6 +31,7 @@ pub async fn server(bind_addr: SocketAddrV4) -> Result<(), Error>
     let app = Router::new()
         .merge(SwaggerUi::new("/swagger-ui").url("/api-docs/openapi.json", doc))
         .nest("/api/health", super::health::router().into())
+        .nest("/api/v1/secret", super::secret::router().into())
         .nest(
             "/api/v1/certificate",
             super::certificate::router().into(),
