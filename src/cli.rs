@@ -27,8 +27,11 @@ impl Cli {
         let http_addr = format!("http://{host}:{port}", host = args.host, port = args.port)
             .truecolor(141, 204, 48)
             .to_string();
+        let swagger_path = format!("/swagger-ui")
+            .truecolor(240,  79, 120)
+            .to_string();
         let banner = "listening on".truecolor(37, 166, 197).to_string();
-        eprintln!("{banner} {http_addr}",);
+        eprintln!("{banner} {http_addr}{swagger_path}",);
         let bind_addr = args.bind_address();
         let mut rt = tokio::runtime::Runtime::new()?;
 

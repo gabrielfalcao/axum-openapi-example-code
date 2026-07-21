@@ -12,6 +12,10 @@ use utoipa_swagger_ui::SwaggerUi;
 const CUSTOMER_TAG: &str = "customer";
 const ORDER_TAG: &str = "order";
 
+#[derive(OpenApi)]
+#[openapi(paths(get_certificate, create_certificate))]
+pub struct CertificateApi;
+
 use crate::models::{Certificate, CertificateRequest};
 /// expose the Certificate OpenAPI to parent module
 pub fn router() -> OpenApiRouter

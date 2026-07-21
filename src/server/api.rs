@@ -1,7 +1,11 @@
 use std::io;
-use std::net::{Ipv4Addr, SocketAddrV4};
+use std::io::Error;
+use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 
+use axum::routing::MethodRouter;
+use axum::{routing, Router};
 use tokio::net::TcpListener;
+use utoipa::openapi::{Paths, Schema};
 use utoipa::OpenApi;
 use utoipa_axum::router::OpenApiRouter;
 use utoipa_axum::routes;
@@ -11,10 +15,12 @@ pub const CERTIFICATE_TAG: &str = "certificate";
 
 #[derive(OpenApi)]
 #[openapi(
-    tags(
-        (name = CERTIFICATE_TAG, description = "Certificate API endpoints")
-    )
-)]
+    //name = CERTIFICATE_TAG, description = "Certificate API endpoints",
+        nest(
+            // you can nest sub apis here
+            (path = "/api/v1/certificate", api = super::certificate::CertificateApi)
+        )
+    )]
 pub struct ApiDoc;
 
 /// Get health of the API.
@@ -29,21 +35,33 @@ pub async fn health() -> &'static str
 {
     "ok"
 }
+// pub fn make_routes() -> (
+//     Vec<(String, utoipa::openapi::RefOr<Schema>)>,
+//     Paths,
+//     MethodRouter<_>,
+// )
+// {
+//     let mut routes = routes!(health);
+//     routes.extend(routes!(
+//         super::inner::secret_handlers::get_secret,
+//         super::inner::secret_handlers::post_secret
+//     ));
+//     routes
+// }
 
-pub async fn server(bind_addr: SocketAddrV4) -> Result<(), io::Error>
+
+pub async fn server(bind_addr: SocketAddrV4) -> Result<(), Error>
 {
-    let (router, api) = OpenApiRouter::with_openapi(ApiDoc::openapi())
-        .routes(routes!(health))
-        .nest("/api/certificate", super::certificate::router())
-        .routes(routes!(
-            super::inner::secret_handlers::get_secret,
-            super::inner::secret_handlers::post_secret
-        ))
-        .split_for_parts();
+    let mut doc = ApiDoc::openapi();
 
-    let router = router
-        .merge(SwaggerUi::new("/swagger-ui").url("/apidoc/openapi.json", api));
+    let app = Router::new()
+        .merge(SwaggerUi::new("/swagger-ui").url("/api-docs/openapi.json", doc))
+        .nest(
+            "/api/v1/certificate",
+            super::certificate::router().into(),
+        );
 
-    let listener = TcpListener::bind(bind_addr).await?;
-    axum::serve(listener, router).await
+    let address = SocketAddr::from(bind_addr);
+    let listener = TcpListener::bind(&address).await?;
+    axum::serve(listener, app.into_make_service()).await
 }

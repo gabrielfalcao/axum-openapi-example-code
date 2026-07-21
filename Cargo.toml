@@ -25,12 +25,14 @@ tokio = { version = "1.53.1", features = ["full"] }
 toml = "1.1.3"
 toml_edit = "0.25.13"
 tower = { version = "0.5.3", features = ["full"] }
+tower-http = { version = "0.7.0", features = ["full"] }
+tower-service = "0.3.3"
 tracing = { version = "0.1.44", features = ["log"] }
 tracing-subscriber = "0.3.23"
 url = "2.5.8"
-utoipa = { version = "5.5.0", features = ["axum_extras", "chrono", "repr", "url", "uuid"] }
+utoipa = { version = "5.5.0", features = ["axum_extras", "chrono", "url", "uuid", "preserve_order", "debug"] }
 utoipa-axum = "0.2.0"
-utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
+utoipa-swagger-ui = { version = "9.0.2", features = ["axum", "reqwest"] }
 
 [dev-dependencies]
 axum-test = "21.0.0"

@@ -5,9 +5,10 @@ pub use errors::{Error, Result};
 pub mod models;
 pub use models::{Certificate, CertificateRequest};
 
-pub(crate) mod server;
+pub mod server;
 pub use server::{
-    create_certificate, get_certificate, get_secret, health, post_secret, router, server, ApiDoc,
+    create_certificate, get_certificate, get_secret, health, post_secret,
+    router, ApiDoc, CertificateApi, CERTIFICATE_TAG,
 };
 
 pub mod cli;
