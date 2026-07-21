@@ -8,7 +8,7 @@ pub mod health;
 pub use health::{get_health, router as health_router, HealthApi};
 
 pub mod api;
-pub use api::{server, ApiDoc, CERTIFICATE_TAG, HEALTH_TAG, SECRET_TAG};
+pub use api::{server, app, ApiDoc, CERTIFICATE_TAG, HEALTH_TAG, SECRET_TAG};
 
 pub(crate) mod secret;
 pub use secret::{create_secret, get_secret, router, SecretApi};

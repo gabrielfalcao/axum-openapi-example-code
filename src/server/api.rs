@@ -25,7 +25,7 @@ pub const HEALTH_TAG: &str = "health";
     )]
 pub struct ApiDoc;
 
-pub async fn server(bind_addr: SocketAddrV4) -> Result<(), Error>
+pub fn app() -> Router
 {
     let doc = ApiDoc::openapi();
     let app = Router::new()
@@ -36,7 +36,11 @@ pub async fn server(bind_addr: SocketAddrV4) -> Result<(), Error>
             "/api/v1/certificate",
             super::certificate::router().into(),
         );
-
+    app
+}
+pub async fn server(bind_addr: SocketAddrV4) -> Result<(), Error>
+{
+    let app = app();
     let address = SocketAddr::from(bind_addr);
     let listener = TcpListener::bind(&address).await?;
     axum::serve(listener, app.into_make_service()).await

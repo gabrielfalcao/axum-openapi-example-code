@@ -7,7 +7,7 @@ pub use models::{Certificate, CertificateRequest};
 
 pub mod server;
 pub use server::{
-    create_certificate, create_secret, get_certificate, get_health, get_secret,
+   app, create_certificate, create_secret, get_certificate, get_health, get_secret,
     router, server, ApiDoc, CertificateApi, HealthApi, SecretApi,
     CERTIFICATE_TAG, HEALTH_TAG, SECRET_TAG,
 };
