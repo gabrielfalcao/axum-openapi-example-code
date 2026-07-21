@@ -7,17 +7,15 @@ use utoipa_axum::router::OpenApiRouter;
 use utoipa_axum::routes;
 use utoipa_swagger_ui::SwaggerUi;
 
-const CUSTOMER_TAG: &str = "customer";
-const ORDER_TAG: &str = "order";
+const CERTIFICATE_TAG: &str = "certificate";
 
 #[derive(OpenApi)]
 #[openapi(
     tags(
-        (name = CUSTOMER_TAG, description = "Customer API endpoints"),
-        (name = ORDER_TAG, description = "Order API endpoints")
+        (name = CERTIFICATE_TAG, description = "Certificate API endpoints")
     )
 )]
-struct ApiDoc;
+pub struct ApiDoc;
 
 /// Get health of the API.
 #[utoipa::path(
@@ -27,12 +25,12 @@ struct ApiDoc;
         (status = OK, description = "Success", body = str, content_type = "text/plain")
     )
 )]
-async fn health() -> &'static str {
+pub async fn health() -> &'static str {
     "ok"
 }
 
 #[tokio::main]
-async fn server(bind_addr: SocketAddrV4) -> Result<(), io::Error> {
+pub async fn server(bind_addr: SocketAddrV4) -> Result<(), io::Error> {
     let (router, api) = OpenApiRouter::with_openapi(ApiDoc::openapi())
         .routes(routes!(health))
         .nest("/api/certificate", certificate::router())

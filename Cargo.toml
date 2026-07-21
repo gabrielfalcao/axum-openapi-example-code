@@ -8,12 +8,16 @@ axum-test = { version = "21.0.0", features = ["reqwest", "all"] }
 chrono = { version = "0.4.45", features = ["serde"] }
 clap = { version = "4.6.3", features = ["derive", "env"] }
 color-eyre = "0.6.5"
+couleur-rs = "0.0.5"
 fern = "0.7.1"
 http = "1.4.2"
 http-body-util = "0.1.4"
 hyper = { version = "1.11.0", features = ["full"] }
+iocore = "3.1.0"
 log = "0.4.33"
+owo-colors = { version = "4.3.0", features = ["supports-colors"] }
 reqwest = "0.13.4"
+serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
 thiserror = "2.0.19"
 tokio = { version = "1.53.1", features = ["full"] }
