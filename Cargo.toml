@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+axum = "0.8.9"
 axum-test = { version = "21.0.0", features = ["reqwest", "all"] }
 chrono = { version = "0.4.45", features = ["serde"] }
 clap = { version = "4.6.3", features = ["derive", "env"] }
@@ -27,6 +28,10 @@ tower = { version = "0.5.3", features = ["full"] }
 tracing = { version = "0.1.44", features = ["log"] }
 tracing-subscriber = "0.3.23"
 url = "2.5.8"
+utoipa = { version = "5.5.0", features = ["axum_extras", "chrono", "repr", "url", "uuid"] }
+utoipa-axum = "0.2.0"
+utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
 
 [dev-dependencies]
 axum-test = "21.0.0"
+k9 = "0.12.0"

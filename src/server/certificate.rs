@@ -1,8 +1,10 @@
 use std::io;
-use std::net::Ipv4Addr;
 
+use axum::Json;
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Number, Value};
 use tokio::net::TcpListener;
-use utoipa::OpenApi;
+use utoipa::{OpenApi, ToSchema};
 use utoipa_axum::router::OpenApiRouter;
 use utoipa_axum::routes;
 use utoipa_swagger_ui::SwaggerUi;
@@ -11,31 +13,30 @@ const CUSTOMER_TAG: &str = "customer";
 const ORDER_TAG: &str = "order";
 
 use crate::models::{Certificate, CertificateRequest};
-use axum::Json;
-use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
-use utoipa_axum::router::OpenApiRouter;
-use utoipa_axum::routes;
-
 /// expose the Certificate OpenAPI to parent module
-pub fn router() -> OpenApiRouter {
+pub fn router() -> OpenApiRouter
+{
     OpenApiRouter::new().routes(routes!(get_certificate, create_certificate))
 }
 
 /// Get static certificate
 #[utoipa::path(get, path = "", responses((status = OK, body = Certificate)), tag = super::CERTIFICATE_TAG)]
-pub async fn get_certificate() -> Json<Certificate> {
-    Json(Certificate {
-        id: 100,
-        name: String::from("Bill Book"),
-    })
+pub async fn get_certificate() -> Json<Map<String, Value>>
+{
+    let mut result = Map::<String, Value>::new();
+    result.insert(
+        "id".to_string(),
+        Value::Number(Number::from_f64(100.0).unwrap()),
+    );
+    result.insert("name".to_string(), Value::String("Foo Bar".to_string()));
+    Json(result)
 }
 
 /// Create a certificate.
 #[utoipa::path(post, path = "", responses((status = OK, body = Certificate)), tag = super::CERTIFICATE_TAG)]
-pub async fn create_certificate(Json(certificate): Json<CertificateRequest>) -> Json<Certificate> {
-    Json(Certificate {
-        id: 120,
-        name: certificate.name,
-    })
+pub async fn create_certificate(
+    Json(certificate): Json<Map<String, Value>>,
+) -> Json<Map<String, Value>>
+{
+    Json(certificate)
 }
