@@ -1,4 +1,6 @@
-#  TODO
+#  Example code of Axum Rest API with openapi integration
 
-- make api server work
-- test with axum-test
+
+```shell
+cargo run
+```
